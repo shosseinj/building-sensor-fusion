@@ -1,6 +1,8 @@
-# When should a room sensor be ignored?
+# Fault screening for indoor temperature sensors
 
-A 3 °C step in one kitchen sensor raised the ordinary Kalman filter’s full-period RMSE to 1.337 °C. Screening inconsistent readings reduced it to 0.443 °C. The same screen nearly doubled error when the sensor was healthy.
+I added a 3 °C step to a recorded kitchen temperature trace. Screening inconsistent readings reduced Kalman filter RMSE from 1.337 to 0.443 °C. With a healthy sensor, the same rule raised RMSE from 0.098 to 0.190 °C.
+
+[Filter](study.py) · [Errors by fault and threshold](results/error.csv) · [Example trace](results/example.csv)
 
 ![An injected six-day drift in one trial and average reconstruction error over the entire four-week test period.](results/figure.svg)
 
